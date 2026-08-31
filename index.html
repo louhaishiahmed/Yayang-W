@@ -809,6 +809,13 @@
   });
 
   /* ---------- returning visitor: skip the gate, restore her mood ---------- */
+  // Visiting with ?reset (or ?fresh) wipes the "already unlocked" flag so the
+  // page starts from the lock screen again — handy for previewing as she'll see it.
+  if(/[?&](reset|fresh)(=|&|$)/.test(location.search)){
+    try{ localStorage.removeItem("mezyana_unlocked"); }catch(e){}
+    history.replaceState(null, "", location.pathname);
+  }
+
   var unlockedBefore = false;
   try{ unlockedBefore = localStorage.getItem("mezyana_unlocked") === "1"; }catch(e){}
   if(unlockedBefore){

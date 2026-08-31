@@ -39,7 +39,12 @@ export default async (req) => {
     return json(record);
   }
 
-  return json({ error: "Use GET to read the mood or POST to save it." }, 405);
+  if (req.method === "DELETE") {
+    await store.delete(KEY);
+    return json({ ok: true });
+  }
+
+  return json({ error: "Use GET to read, POST to save, or DELETE to clear the mood." }, 405);
 };
 
 export const config = {
