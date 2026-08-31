@@ -403,6 +403,15 @@
   .teaser .sub{font-size:.86rem;color:var(--plum-soft);margin-top:4px}
 
   .footer-heart{text-align:center;color:var(--berry-soft);font-family:"Fraunces",serif;font-style:italic;font-size:.95rem;margin-top:4px}
+  .restart{
+    display:block;margin:14px auto 0;
+    background:none;border:none;cursor:pointer;
+    font-family:"Nunito",sans-serif;font-size:.82rem;font-weight:600;
+    color:var(--plum-soft);letter-spacing:.2px;
+    padding:6px 10px;border-radius:8px;opacity:.75;
+    transition:opacity .15s ease,color .15s ease;
+  }
+  .restart:hover{opacity:1;color:var(--berry);text-decoration:underline}
 
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
@@ -523,6 +532,7 @@
         <p class="sub">the real website is on its way. this was just the trailer.</p>
       </div>
       <p class="footer-heart">made for you, Bato ♡</p>
+      <button type="button" class="restart" id="restartBtn">↺ watch it from the start</button>
     </div>
   </section>
 
@@ -821,6 +831,11 @@
   if(unlockedBefore){
     goReveal(true);
   }
+
+  document.getElementById("restartBtn").addEventListener("click", function(){
+    try{ localStorage.removeItem("mezyana_unlocked"); }catch(e){}
+    location.href = location.pathname;
+  });
 })();
 </script>
 </body>
