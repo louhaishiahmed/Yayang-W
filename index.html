@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Trailer for Mezyana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Nunito:wght@400;500;600;700;800&display=swap">
+<style>
+  :root{
+    --blush:#FBEAF0;
+    --blush-deep:#F3D3E0;
+    --paper:#FFF6FA;
+    --berry:#B23A67;
+    --berry-soft:#D67AA0;
+    --plum:#3E2233;
+    --plum-soft:#6E4B60;
+    --gold:#E4B978;
+    --gold-bright:#F1D19A;
+    --line:rgba(62,34,51,.14);
+    --card:#FFFFFF;
+    --shadow:24px 24px 60px rgba(120,44,80,.16);
+    --ring:0 0 0 3px rgba(228,185,120,.55);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --blush:#231019;
+      --blush-deep:#2E1522;
+      --paper:#2B1420;
+      --berry:#E98AB1;
+      --berry-soft:#C56E96;
+      --plum:#F6E4EE;
+      --plum-soft:#C9A9BC;
+      --gold:#E4B978;
+      --gold-bright:#F1D19A;
+      --line:rgba(246,228,238,.16);
+      --card:#33182697;
+      --shadow:24px 24px 70px rgba(0,0,0,.45);
+      --ring:0 0 0 3px rgba(228,185,120,.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --blush:#231019;
+    --blush-deep:#2E1522;
+    --paper:#2B1420;
+    --berry:#E98AB1;
+    --berry-soft:#C56E96;
+    --plum:#F6E4EE;
+    --plum-soft:#C9A9BC;
+    --gold:#E4B978;
+    --gold-bright:#F1D19A;
+    --line:rgba(246,228,238,.16);
+    --card:#33182697;
+    --shadow:24px 24px 70px rgba(0,0,0,.45);
+    --ring:0 0 0 3px rgba(228,185,120,.6);
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:
+      radial-gradient(120% 80% at 12% -8%, var(--blush-deep), transparent 60%),
+      radial-gradient(120% 80% at 100% 0%, rgba(228,185,120,.22), transparent 55%),
+      var(--blush);
+    color:var(--plum);
+    font-family:"Nunito", ui-rounded, "Segoe UI", system-ui, sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    min-height:100dvh;
+    display:flex;
+    justify-content:center;
+    padding:clamp(18px,5vw,48px) clamp(16px,5vw,24px);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  .stage{
+    width:100%;
+    max-width:440px;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:22px;
+  }
+
+  .panel{display:none}
+  .panel.is-active{display:flex;flex-direction:column;gap:22px;animation:panelIn .55s cubic-bezier(.2,.8,.25,1) both}
+  @keyframes panelIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  h1,h2{
+    font-family:"Fraunces", "Iowan Old Style", Georgia, serif;
+    font-weight:500;
+    color:var(--plum);
+    margin:0;
+    text-wrap:balance;
+    letter-spacing:.2px;
+  }
+  h1{font-size:clamp(1.9rem,7vw,2.5rem);line-height:1.12}
+  h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
+  .script{
+    font-style:italic;
+    font-family:"Fraunces", Georgia, serif;
+    color:var(--berry);
+    font-weight:500;
+  }
+  p{margin:0}
+  .muted{color:var(--plum-soft)}
+
+  /* ---------- shared card ---------- */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:26px 26px 22px 22px;
+    padding:26px 24px;
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(4px);
+  }
+
+  /* ---------- lock screen ---------- */
+  .lock{text-align:center;align-items:center;gap:26px}
+  .seal{
+    position:relative;
+    width:150px;height:150px;
+    display:grid;place-items:center;
+    margin:6px auto 0;
+  }
+  .seal .halo{
+    position:absolute;inset:-14px;
+    border-radius:50%;
+    background:radial-gradient(circle at 50% 40%, rgba(241,209,154,.55), transparent 70%);
+    animation:breathe 4.5s ease-in-out infinite;
+  }
+  @keyframes breathe{0%,100%{transform:scale(.94);opacity:.75}50%{transform:scale(1.06);opacity:1}}
+  .env{
+    position:relative;width:132px;height:92px;
+    background:linear-gradient(160deg,var(--paper),var(--blush-deep));
+    border:1.5px solid var(--gold);
+    border-radius:10px;
+    box-shadow:0 14px 30px rgba(120,44,80,.22);
+  }
+  .env::before{ /* flap */
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(150deg,var(--blush-deep),var(--paper));
+    clip-path:polygon(0 0,100% 0,50% 58%);
+    border-radius:10px 10px 0 0;
+    border-bottom:1.5px solid var(--gold);
+  }
+  .env .padlock{
+    position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);
+    width:34px;height:30px;border-radius:8px;
+    background:var(--berry);
+    display:grid;place-items:center;
+    box-shadow:0 6px 16px rgba(178,58,103,.5);
+    z-index:2;
+  }
+  .env .padlock::before{
+    content:"";position:absolute;top:-13px;width:18px;height:18px;
+    border:4px solid var(--berry);border-bottom:none;border-radius:9px 9px 0 0;
+  }
+  .env .padlock span{width:5px;height:9px;background:var(--gold-bright);border-radius:2px}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    font-family:"Nunito",sans-serif;
+    font-weight:800;
+    font-size:1.02rem;
+    letter-spacing:.2px;
+    color:var(--paper);
+    background:linear-gradient(180deg,var(--berry),#9c2f58);
+    border:none;
+    border-radius:16px 16px 14px 14px;
+    padding:15px 26px;
+    cursor:pointer;
+    box-shadow:0 12px 24px rgba(178,58,103,.34), inset 0 1px 0 rgba(255,255,255,.25);
+    transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
+  }
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+  .btn:active{transform:translateY(0)}
+  .btn.ghost{
+    color:var(--berry);
+    background:transparent;
+    border:1.5px solid var(--berry-soft);
+    box-shadow:none;
+    font-weight:700;
+    font-size:.92rem;
+    padding:11px 18px;
+    border-radius:13px;
+  }
+  .btn.ghost:hover{background:rgba(214,122,160,.12)}
+  .btn:focus-visible,input:focus-visible{outline:none;box-shadow:var(--ring)}
+
+  /* ---------- gate ---------- */
+  .progress{display:flex;gap:8px;justify-content:center;margin-bottom:2px}
+  .pip{width:34px;height:5px;border-radius:99px;background:var(--line)}
+  .pip.done{background:var(--gold)}
+  .pip.now{background:var(--berry)}
+
+  .q-kicker{
+    font-family:"Fraunces",serif;font-style:italic;font-weight:500;
+    color:var(--berry);font-size:1rem;margin-bottom:6px;
+  }
+  label.q{display:block;font-family:"Fraunces",serif;font-size:1.4rem;line-height:1.25;margin-bottom:16px;color:var(--plum)}
+
+  input[type=text]{
+    width:100%;
+    font-family:"Nunito",sans-serif;
+    font-size:1.05rem;
+    color:var(--plum);
+    background:var(--paper);
+    border:1.5px solid var(--line);
+    border-radius:13px;
+    padding:13px 15px;
+    margin-bottom:14px;
+  }
+  input[type=text]::placeholder{color:var(--plum-soft);opacity:.7}
+
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .row .btn{flex:0 0 auto}
+
+  .try{
+    min-height:1.2em;
+    font-size:.95rem;
+    color:var(--berry);
+    font-weight:600;
+    margin-top:10px;
+  }
+  .gotcha{
+    font-family:"Fraunces",serif;font-style:italic;
+    color:var(--berry);font-size:1.15rem;margin:6px 0 2px;
+  }
+  .choices{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+  .choice{
+    font-family:"Nunito",sans-serif;font-weight:700;font-size:1rem;
+    text-align:left;color:var(--plum);
+    background:var(--paper);
+    border:1.5px solid var(--line);
+    border-radius:13px;padding:14px 16px;cursor:pointer;
+    transition:border-color .15s ease, transform .15s ease, background .15s ease;
+  }
+  .choice:hover{border-color:var(--berry-soft);transform:translateX(3px)}
+
+  .shake{animation:shake .5s cubic-bezier(.36,.07,.19,.97) both}
+  @keyframes shake{
+    10%,90%{transform:translateX(-2px)}
+    20%,80%{transform:translateX(4px)}
+    30%,50%,70%{transform:translateX(-8px)}
+    40%,60%{transform:translateX(8px)}
+  }
+
+  /* ---------- unlock signature moment ---------- */
+  #unlock{align-items:center;text-align:center;gap:20px;min-height:320px;justify-content:center}
+  .unlock-stage{position:relative;width:200px;height:170px;display:grid;place-items:center}
+  .big-env{
+    position:relative;width:180px;height:124px;
+    background:linear-gradient(160deg,var(--paper),var(--blush-deep));
+    border:2px solid var(--gold);border-radius:12px;
+    box-shadow:0 20px 44px rgba(120,44,80,.3);
+    z-index:1;
+  }
+  .big-env .body-lines{position:absolute;inset:14px;border-radius:6px;background:
+    repeating-linear-gradient(180deg,transparent 0 14px,var(--line) 14px 15px)}
+  .big-env .flap{
+    position:absolute;left:0;right:0;top:0;height:64px;
+    background:linear-gradient(150deg,var(--blush-deep),var(--paper));
+    clip-path:polygon(0 0,100% 0,50% 92%);
+    transform-origin:top;
+    border-radius:12px 12px 0 0;
+    z-index:4;
+  }
+  .big-env .letter{
+    position:absolute;left:12px;right:12px;bottom:10px;height:96px;
+    background:var(--paper);border:1px solid var(--gold);border-radius:6px;
+    z-index:2;transform:translateY(0);
+    display:grid;place-items:center;
+    font-family:"Fraunces",serif;font-style:italic;color:var(--berry);font-size:1.5rem;
+  }
+  .heartburst{position:absolute;inset:0;pointer-events:none;z-index:6}
+  .heartburst i{
+    position:absolute;left:50%;top:46%;font-style:normal;font-size:20px;opacity:0;
+  }
+  .unlocking .flap{animation:flapOpen .9s .25s cubic-bezier(.6,.02,.3,1) forwards}
+  .unlocking .letter{animation:letterUp 1s 1s cubic-bezier(.2,.8,.2,1) forwards}
+  .unlocking .big-env{animation:envPop 1.9s .1s ease both}
+  .unlocking .heartburst i{animation:fly 1.15s 1s cubic-bezier(.2,.7,.3,1) forwards}
+  @keyframes flapOpen{to{transform:rotateX(-172deg)}}
+  @keyframes letterUp{to{transform:translateY(-104px) scale(1.04)}}
+  @keyframes envPop{0%{transform:scale(.8);opacity:0}30%{opacity:1}55%{transform:scale(1.04)}100%{transform:scale(1)}}
+  @keyframes fly{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+    15%{opacity:1}
+    100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(var(--rot))}
+  }
+  .unlock-caption{font-family:"Fraunces",serif;font-style:italic;color:var(--plum-soft);opacity:0;animation:fadeIn .6s 2s forwards}
+  @keyframes fadeIn{to{opacity:1}}
+
+  /* ---------- note ---------- */
+  .note-card{
+    background:
+      linear-gradient(180deg, rgba(228,185,120,.10), transparent 30%),
+      var(--card);
+    border:1px solid var(--line);
+    border-radius:6px 22px 6px 22px;
+    padding:30px 26px;
+    box-shadow:var(--shadow);
+    position:relative;
+  }
+  .note-card::before{
+    content:"";position:absolute;left:22px;top:-1px;right:22px;height:3px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+  .note-to{font-family:"Fraunces",serif;font-style:italic;color:var(--berry);font-size:1.05rem;margin-bottom:12px}
+  .note-body{
+    font-family:"Fraunces","Iowan Old Style",Georgia,serif;
+    font-size:1.16rem;
+    line-height:1.72;
+    color:var(--plum);
+    white-space:pre-wrap;
+    min-height:2em;
+  }
+  .caret{border-right:2px solid var(--berry);animation:blink .8s steps(1) infinite}
+  @keyframes blink{50%{border-color:transparent}}
+  .note-sign{margin-top:16px;font-family:"Fraunces",serif;font-style:italic;color:var(--berry-soft);opacity:0;transition:opacity .6s ease}
+  .note-sign.show{opacity:1}
+
+  .reveal-later{opacity:0;max-height:0;overflow:hidden;transition:opacity .5s ease}
+  .reveal-later.show{opacity:1;max-height:none;overflow:visible}
+
+  /* ---------- mood ---------- */
+  .mood-head{margin-bottom:2px}
+  .mood-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+  }
+  .mood{
+    position:relative;
+    display:flex;flex-direction:column;align-items:center;gap:5px;
+    padding:14px 6px 12px;
+    background:var(--paper);
+    border:1.5px solid var(--line);
+    border-radius:16px;
+    cursor:pointer;
+    font-family:"Nunito",sans-serif;font-weight:700;font-size:.82rem;color:var(--plum-soft);
+    transition:transform .15s ease, border-color .15s ease, background .15s ease, color .15s ease;
+  }
+  .mood .emo{font-size:1.5rem;line-height:1}
+  .mood:hover{transform:translateY(-2px);border-color:var(--berry-soft)}
+  .mood.selected{
+    border-color:var(--gold);
+    background:linear-gradient(180deg, rgba(241,209,154,.28), var(--paper));
+    color:var(--berry);
+    box-shadow:0 0 0 2px rgba(228,185,120,.5), 0 10px 22px rgba(178,58,103,.18);
+    transform:translateY(-2px) scale(1.03);
+  }
+  .mood.pop{animation:moodPop .45s cubic-bezier(.2,.9,.2,1)}
+  @keyframes moodPop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:translateY(-2px) scale(1.03)}}
+  .mood .spark{position:absolute;inset:0;overflow:visible;pointer-events:none}
+  .mood .spark i{position:absolute;left:50%;top:40%;font-style:normal;font-size:13px;opacity:0}
+  .mood.pop .spark i{animation:sparkFly .6s ease forwards}
+  @keyframes sparkFly{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(calc(-50% + var(--sx)),calc(-50% + var(--sy))) scale(1)}}
+
+  .mood-msg{
+    min-height:1.5em;margin-top:14px;
+    font-family:"Fraunces",serif;font-style:italic;font-size:1.1rem;
+    color:var(--berry);text-align:center;
+    opacity:0;transform:translateY(4px);transition:opacity .35s ease,transform .35s ease;
+  }
+  .mood-msg.show{opacity:1;transform:none}
+
+  .mood-stamp{
+    text-align:center;margin-top:8px;
+    font-family:"Nunito",sans-serif;font-size:.82rem;font-weight:600;
+    color:var(--plum-soft);letter-spacing:.2px;
+  }
+  .mood-stamp:empty{display:none}
+
+  /* ---------- teaser ---------- */
+  .teaser{
+    position:relative;
+    border:1.5px dashed var(--berry-soft);
+    border-radius:20px;
+    padding:22px 20px;
+    background:var(--card);
+    overflow:hidden;
+    text-align:center;
+  }
+  .teaser .preview{
+    display:flex;justify-content:center;gap:26px;margin-bottom:14px;
+    filter:blur(3px);opacity:.65;
+    user-select:none;
+  }
+  .teaser .preview .ic{
+    width:64px;height:64px;border-radius:16px;
+    background:linear-gradient(160deg,var(--blush-deep),var(--paper));
+    border:1px solid var(--line);
+    display:grid;place-items:center;font-size:1.9rem;
+  }
+  .teaser .lock-row{
+    font-family:"Nunito",sans-serif;font-weight:800;color:var(--plum);
+    font-size:1rem;letter-spacing:.2px;
+  }
+  .teaser .sub{font-size:.86rem;color:var(--plum-soft);margin-top:4px}
+
+  .footer-heart{text-align:center;color:var(--berry-soft);font-family:"Fraunces",serif;font-style:italic;font-size:.95rem;margin-top:4px}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+    .caret{border-color:transparent}
+  }
+  @media (max-width:360px){
+    .mood{font-size:.76rem}
+    .mood .emo{font-size:1.35rem}
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+
+  <!-- 1. LOCK -->
+  <section id="lock" class="panel lock is-active">
+    <div class="seal">
+      <div class="halo"></div>
+      <div class="env"><div class="padlock"><span></span></div></div>
+    </div>
+    <div>
+      <h1>unlock this <span class="script">for&nbsp;Mezyana</span></h1>
+      <p class="muted" style="margin-top:10px">a little something before the real thing. three tiny questions first — you know all of them.</p>
+    </div>
+    <button class="btn" id="startBtn">start &nbsp;♡</button>
+  </section>
+
+  <!-- 2. GATE -->
+  <section id="gate" class="panel">
+    <div class="progress" aria-hidden="true">
+      <span class="pip now" data-pip="0"></span>
+      <span class="pip" data-pip="1"></span>
+      <span class="pip" data-pip="2"></span>
+    </div>
+
+    <!-- Q1 -->
+    <div class="card q-step" data-step="0">
+      <p class="q-kicker">question one</p>
+      <label class="q" for="a1">What's my favorite color?</label>
+      <input type="text" id="a1" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type it here…">
+      <div class="row"><button class="btn" data-check="1">check</button></div>
+      <p class="try" id="try1" aria-live="polite"></p>
+    </div>
+
+    <!-- Q2 -->
+    <div class="card q-step" data-step="1" hidden>
+      <p class="q-kicker">question two</p>
+      <label class="q" for="a2">What's my nickname?</label>
+      <input type="text" id="a2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type it here…">
+      <div class="row"><button class="btn" data-check="2">check</button></div>
+      <p class="try" id="try2" aria-live="polite"></p>
+    </div>
+
+    <!-- Q3 -->
+    <div class="card q-step" data-step="2" hidden>
+      <p class="q-kicker">question three</p>
+      <label class="q" for="a3">What's my favorite car?</label>
+      <input type="text" id="a3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="take a guess…">
+      <div class="row">
+        <button class="btn" data-check="3">check</button>
+        <button class="btn ghost" id="dunno">I don't remember 😅</button>
+      </div>
+      <p class="try" id="try3" aria-live="polite"></p>
+      <div id="q3reveal" hidden>
+        <p class="gotcha">hehehehe i got you!!</p>
+        <p class="muted" style="font-size:.9rem">okay okay, pick one:</p>
+        <div class="choices">
+          <button class="choice" data-car="Proton">Proton</button>
+          <button class="choice" data-car="Bugatti">Bugatti</button>
+          <button class="choice" data-car="Mercedes GT63S">Mercedes GT63S</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. UNLOCK -->
+  <section id="unlock" class="panel">
+    <div class="unlock-stage" id="unlockStage">
+      <div class="big-env">
+        <div class="body-lines"></div>
+        <div class="letter">♡</div>
+        <div class="flap"></div>
+      </div>
+      <div class="heartburst" id="heartburst"></div>
+    </div>
+    <p class="unlock-caption">opening…</p>
+  </section>
+
+  <!-- 4 + 5 + 6. REVEAL -->
+  <section id="reveal" class="panel">
+    <div class="note-card">
+      <p class="note-to">for Mezyana —</p>
+      <p class="note-body" id="noteBody"></p>
+      <p class="note-sign" id="noteSign">— yours, always ♡</p>
+    </div>
+
+    <div id="continueWrap">
+      <button class="btn" id="continueBtn">Continue &nbsp;→</button>
+    </div>
+
+    <div class="reveal-later" id="moodSection">
+      <div class="mood-head">
+        <h2>how are you <span class="script">right now?</span></h2>
+        <p class="muted" style="font-size:.92rem;margin-top:6px">tap one. just so i know.</p>
+      </div>
+      <div class="mood-grid" id="moodGrid"></div>
+      <p class="mood-msg" id="moodMsg" aria-live="polite"></p>
+      <p class="mood-stamp" id="moodStamp" aria-live="polite"></p>
+    </div>
+
+    <div class="reveal-later" id="teaserSection">
+      <div class="teaser">
+        <div class="preview" aria-hidden="true">
+          <div class="ic">📮</div>
+          <div class="ic">📅</div>
+        </div>
+        <p class="lock-row">🔒 unlocking soon — notes, our dates, and more</p>
+        <p class="sub">the real website is on its way. this was just the trailer.</p>
+      </div>
+      <p class="footer-heart">made for you, Bato ♡</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function norm(v){ return (v||"").trim().toLowerCase(); }
+  function show(id){
+    document.querySelectorAll(".panel").forEach(function(p){ p.classList.remove("is-active"); });
+    var el = document.getElementById(id);
+    el.classList.add("is-active");
+    window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
+    return el;
+  }
+  function shake(el){
+    el.classList.remove("shake");
+    void el.offsetWidth;
+    el.classList.add("shake");
+  }
+
+  /* ---------- lock ---------- */
+  document.getElementById("startBtn").addEventListener("click", function(){
+    show("gate");
+    var f = document.getElementById("a1"); if(f) f.focus();
+  });
+
+  /* ---------- gate ---------- */
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".q-step"));
+  var pips = Array.prototype.slice.call(document.querySelectorAll(".pip"));
+  var current = 0;
+
+  function gotoStep(n){
+    current = n;
+    steps.forEach(function(s,i){ s.hidden = (i !== n); });
+    pips.forEach(function(p,i){
+      p.classList.toggle("done", i < n);
+      p.classList.toggle("now", i === n);
+    });
+    var input = steps[n].querySelector("input[type=text]");
+    if(input) setTimeout(function(){ input.focus(); }, 60);
+  }
+
+  var answers = { 1:"black", 2:"bato", 3:"mercedes gt63s" };
+  var tryLines = [
+    "hmm, not quite — try again, love.",
+    "close! give it another go.",
+    "nope 😌 one more try.",
+    "not that one — you've got this."
+  ];
+  function nudge(elTry){ elTry.textContent = tryLines[Math.floor(Math.random()*tryLines.length)]; }
+
+  function advance(){
+    if(current < 2){ gotoStep(current + 1); }
+    else { runUnlock(); }
+  }
+
+  document.querySelectorAll("[data-check]").forEach(function(btn){
+    var n = parseInt(btn.getAttribute("data-check"),10);
+    var card = btn.closest(".q-step");
+    var input = document.getElementById("a"+n);
+    var elTry = document.getElementById("try"+n);
+    function attempt(){
+      if(norm(input.value) === answers[n]){
+        elTry.textContent = "";
+        input.blur();
+        advance();
+      } else {
+        shake(card);
+        if(n === 3){ triggerQ3Reveal(); }
+        else { nudge(elTry); }
+      }
+    }
+    btn.addEventListener("click", attempt);
+    input.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); attempt(); } });
+  });
+
+  /* ---------- Q3 special ---------- */
+  var q3reveal = document.getElementById("q3reveal");
+  var q3revealed = false;
+  function triggerQ3Reveal(){
+    if(q3revealed) return;
+    q3revealed = true;
+    document.getElementById("try3").textContent = "";
+    q3reveal.hidden = false;
+    if(!reduce) q3reveal.animate(
+      [{opacity:0, transform:"translateY(8px)"},{opacity:1, transform:"none"}],
+      {duration:420, easing:"cubic-bezier(.2,.8,.2,1)"}
+    );
+  }
+  document.getElementById("dunno").addEventListener("click", function(){
+    var card = document.querySelector('.q-step[data-step="2"]');
+    shake(card);
+    triggerQ3Reveal();
+  });
+  document.querySelectorAll("[data-car]").forEach(function(c){
+    c.addEventListener("click", function(){
+      if(c.getAttribute("data-car") === "Mercedes GT63S"){
+        advance();
+      } else {
+        shake(c);
+        document.getElementById("try3").textContent = "nooo 😂 pick again.";
+      }
+    });
+  });
+
+  /* ---------- unlock signature moment ---------- */
+  function runUnlock(){
+    show("unlock");
+    var stage = document.getElementById("unlockStage");
+    var burst = document.getElementById("heartburst");
+    burst.innerHTML = "";
+    var glyphs = ["♥","💖","✨","💗","♡","💛"];
+    for(var i=0;i<16;i++){
+      var s = document.createElement("i");
+      var ang = (Math.PI*2) * (i/16) + (Math.random()*0.5);
+      var dist = 90 + Math.random()*70;
+      s.style.setProperty("--dx", Math.cos(ang)*dist + "px");
+      s.style.setProperty("--dy", Math.sin(ang)*dist - 20 + "px");
+      s.style.setProperty("--rot", (Math.random()*90-45) + "deg");
+      s.textContent = glyphs[i % glyphs.length];
+      burst.appendChild(s);
+    }
+    if(reduce){
+      goReveal();
+      return;
+    }
+    void stage.offsetWidth;
+    stage.classList.add("unlocking");
+    setTimeout(goReveal, 2600);
+  }
+
+  /* ---------- note ---------- */
+  var NOTE = "Mezyantyyy i am super proudd of youuu, this is just a trailer for your gift, cz i can't wait, it's gonna be our website, where we can put notes for us heresies and we can pick our dates and where, and many many other surprisesss, I made this to tell you that i am super proud of you!! and i extremely Sayangg youuu!! <3";
+  var noteDone = false;
+  function goReveal(instant){
+    if(noteDone) return;
+    noteDone = true;
+    try{ localStorage.setItem("mezyana_unlocked","1"); }catch(e){}
+    show("reveal");
+    var body = document.getElementById("noteBody");
+    var sign = document.getElementById("noteSign");
+    body.textContent = "";
+    if(instant || reduce){
+      body.textContent = NOTE;
+      sign.classList.add("show");
+      if(instant) revealExtras();
+      return;
+    }
+    body.classList.add("caret");
+    var idx = 0;
+    (function type(){
+      if(idx <= NOTE.length){
+        body.textContent = NOTE.slice(0, idx);
+        idx += (Math.random() < 0.12 ? 2 : 1);
+        var ch = NOTE[idx-1] || "";
+        var d = (ch === "," || ch === "!" || ch === ".") ? 220 : 26 + Math.random()*34;
+        setTimeout(type, d);
+      } else {
+        body.textContent = NOTE;
+        body.classList.remove("caret");
+        sign.classList.add("show");
+      }
+    })();
+  }
+
+  /* ---------- continue -> mood ---------- */
+  var extrasShown = false;
+  function revealExtras(){
+    if(extrasShown) return;
+    extrasShown = true;
+    document.getElementById("continueWrap").style.display = "none";
+    document.getElementById("moodSection").classList.add("show");
+    document.getElementById("teaserSection").classList.add("show");
+    loadSavedMood();
+  }
+  document.getElementById("continueBtn").addEventListener("click", function(){
+    revealExtras();
+    document.getElementById("moodSection").scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"center"});
+  });
+
+  /* ---------- mood picker ---------- */
+  var MOODS = [
+    ["😄","Happy",    "look at you glowing — don't let anyone dim that today. 🌸"],
+    ["🥰","Loved",    "good. that's exactly where i always want you to be. 💗"],
+    ["😴","Sleepy",   "close those eyes, sayang. i'll guard the dreams tonight. 🌙"],
+    ["🥱","Tired",    "put everything down for tonight. you've done more than enough. 🤍"],
+    ["🥹","Emotional","let it all out — i'm right here holding the tissues. 🫂"],
+    ["😤","Angry",    "okay grrr 😾 come here, i'll fix it… right after one hug."],
+    ["🤩","Excited",  "tell me everything, i'm already smiling with you. ✨"],
+    ["😐","Meh",      "a nothing kind of day is allowed. you're still my everything. 🩰"],
+    ["🥲","Sad",      "come here. we'll be sad together, then we'll be okay. 💧"],
+    ["🤒","Sick",     "water, meds, then text me. that's an order from your Bato. 🍵"]
+  ];
+  var grid = document.getElementById("moodGrid");
+  var moodMsg = document.getElementById("moodMsg");
+  var moodStamp = document.getElementById("moodStamp");
+  var MOOD_API = "/api/mood";
+
+  function moodByLabel(label){
+    for(var i=0;i<MOODS.length;i++){ if(MOODS[i][1] === label) return MOODS[i]; }
+    return null;
+  }
+  function fmtWhen(iso){
+    try{
+      var d = new Date(iso);
+      if(isNaN(d)) return "";
+      return d.toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"}) +
+             " at " + d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+    }catch(e){ return ""; }
+  }
+  function setStamp(iso, justNow){
+    if(justNow){ moodStamp.textContent = "saved just now ♡"; return; }
+    var when = fmtWhen(iso);
+    moodStamp.textContent = when ? ("you were feeling this on " + when) : "";
+  }
+
+  function paintSelected(label){
+    var target = null;
+    grid.querySelectorAll(".mood").forEach(function(x){
+      x.classList.remove("selected");
+      if(x.getAttribute("data-mood") === label) target = x;
+    });
+    if(!target) return null;
+    target.classList.add("selected");
+    var m = moodByLabel(label);
+    if(m){
+      moodMsg.textContent = m[2];
+      moodMsg.classList.add("show");
+    }
+    window.currentMood = label; // local state
+    return target;
+  }
+
+  function saveMood(label){
+    fetch(MOOD_API, {
+      method:"POST",
+      headers:{"content-type":"application/json"},
+      body: JSON.stringify({ mood: label })
+    })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(rec){ if(rec && rec.timestamp) setStamp(rec.timestamp, true); })
+    .catch(function(){ /* not deployed yet / offline — local selection still stands */ });
+  }
+
+  function loadSavedMood(){
+    fetch(MOOD_API)
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(rec){
+      if(rec && rec.mood){
+        paintSelected(rec.mood);
+        setStamp(rec.timestamp, false);
+      }
+    })
+    .catch(function(){});
+  }
+
+  MOODS.forEach(function(m){
+    var b = document.createElement("button");
+    b.className = "mood";
+    b.type = "button";
+    b.setAttribute("data-mood", m[1]);
+    b.innerHTML = '<span class="emo">'+m[0]+'</span><span>'+m[1]+'</span><span class="spark"><i>✨</i><i>💗</i><i>✨</i><i>⭐</i></span>';
+    b.addEventListener("click", function(){
+      grid.querySelectorAll(".mood").forEach(function(x){ x.classList.remove("pop"); });
+      paintSelected(m[1]);
+      void b.offsetWidth;
+      b.classList.add("pop");
+      b.querySelectorAll(".spark i").forEach(function(sp,i,arr){
+        var ang = (Math.PI*2)*(i/arr.length) - Math.PI/2;
+        sp.style.setProperty("--sx", Math.cos(ang)*34 + "px");
+        sp.style.setProperty("--sy", Math.sin(ang)*34 + "px");
+      });
+      moodMsg.classList.remove("show");
+      void moodMsg.offsetWidth;
+      moodMsg.classList.add("show");
+      setStamp(null, true);
+      saveMood(m[1]);
+    });
+    grid.appendChild(b);
+  });
+
+  /* ---------- returning visitor: skip the gate, restore her mood ---------- */
+  var unlockedBefore = false;
+  try{ unlockedBefore = localStorage.getItem("mezyana_unlocked") === "1"; }catch(e){}
+  if(unlockedBefore){
+    goReveal(true);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Static site (plain HTML/CSS/JS) + serverless functions for the Mezyana trailer.
+# No build step: Netlify just publishes the repo root and bundles the functions.
+
+[build]
+  publish = "."                 # serve index.html straight from the repo root
+  functions = "netlify/functions"
+  # no `command` on purpose — there is nothing to compile
+
+[functions]
+  node_bundler = "esbuild"
+
+# The mood function is a v2 function that declares its own route via
+# `export const config = { path: "/api/mood" }`, so no [[redirects]] are needed.

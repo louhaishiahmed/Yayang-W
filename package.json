@@ -1,0 +1,17 @@
+{
+  "name": "mezyana-trailer",
+  "version": "1.0.0",
+  "description": "A single-page romantic trailer site for Mezyana, with a Netlify Blobs-backed mood picker.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "netlify dev",
+    "deploy": "netlify deploy --prod"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.0.0"
+  }
+}
