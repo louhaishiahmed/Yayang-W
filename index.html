@@ -404,14 +404,15 @@
 
   .footer-heart{text-align:center;color:var(--berry-soft);font-family:"Fraunces",serif;font-style:italic;font-size:.95rem;margin-top:4px}
   .restart{
-    display:block;margin:14px auto 0;
-    background:none;border:none;cursor:pointer;
-    font-family:"Nunito",sans-serif;font-size:.82rem;font-weight:600;
-    color:var(--plum-soft);letter-spacing:.2px;
-    padding:6px 10px;border-radius:8px;opacity:.75;
-    transition:opacity .15s ease,color .15s ease;
+    display:block;margin:16px auto 0;
+    background:var(--paper);cursor:pointer;
+    font-family:"Nunito",sans-serif;font-size:.86rem;font-weight:700;
+    color:var(--berry);letter-spacing:.2px;
+    padding:10px 18px;border-radius:12px;
+    border:1.5px solid var(--berry-soft);
+    transition:background .15s ease,transform .15s ease;
   }
-  .restart:hover{opacity:1;color:var(--berry);text-decoration:underline}
+  .restart:hover{background:rgba(214,122,160,.14);transform:translateY(-1px)}
 
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
@@ -832,10 +833,14 @@
     goReveal(true);
   }
 
-  document.getElementById("restartBtn").addEventListener("click", function(){
-    try{ localStorage.removeItem("mezyana_unlocked"); }catch(e){}
-    location.href = location.pathname;
-  });
+  var restartBtn = document.getElementById("restartBtn");
+  if(restartBtn){
+    restartBtn.addEventListener("click", function(){
+      try{ localStorage.removeItem("mezyana_unlocked"); }catch(e){}
+      try{ localStorage.clear(); }catch(e){}
+      location.replace(location.origin + location.pathname);
+    });
+  }
 })();
 </script>
 </body>
